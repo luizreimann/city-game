@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City Game</title>
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD -->
+      <div id="hud">
+        <div id="hud-money">💰 <span id="money-value">1000</span></div>
+        <div id="hud-population">👥 <span id="pop-value">0</span></div>
+        <div id="hud-jobs">🔧 <span id="jobs-value">0</span></div>
+        <div id="hud-time">🕐 <span id="time-value">08:00</span></div>
+        <div id="hud-date">📅 <span id="date-value">01 Jan 2024</span></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div id="toolbar">
+        <button class="tool-btn active" data-tool="select" title="Selecionar (ESC)">
+          🖱️ Mouse
+        </button>
+        <button class="tool-btn" data-tool="road" title="Estrada ($10)">
+          🛣️ Estrada
+        </button>
+        <button class="tool-btn" id="btn-residential" title="Residencial ($50)">
+          🏠 Residencial ▾
+        </button>
+        <button class="tool-btn" id="btn-commercial" title="Comercial ($80)">
+          🏪 Comercial ▾
+        </button>
+        <button class="tool-btn" id="btn-industrial" title="Industrial ($100)">
+          🏭 Industrial ▾
+        </button>
+        <button class="tool-btn" data-tool="bulldoze" title="Remover">
+          🗑️ Remover
+        </button>
+        <div class="toolbar-separator"></div>
+        <button class="tool-btn" id="btn-save" title="Salvar">
+          💾 Salvar
+        </button>
+        <button class="tool-btn" id="btn-load" title="Carregar">
+          📂 Carregar
+        </button>
+      </div>
+
+      <!-- Residential density sub-menu -->
+      <div id="density-submenu" class="density-submenu hidden">
+        <div class="submenu-title">Densidade Residencial</div>
+        <button class="density-btn" data-tool="res_low" title="Baixa: 1-4 pessoas">
+          🏡 Baixa
+        </button>
+        <button class="density-btn" data-tool="res_medium" title="Média: 6-20 pessoas">
+          🏘️ Média
+        </button>
+        <button class="density-btn" data-tool="res_high" title="Alta: 30-75 pessoas">
+          🏢 Alta
+        </button>
+      </div>
+
+      <!-- Commercial density sub-menu -->
+      <div id="commercial-submenu" class="density-submenu hidden">
+        <div class="submenu-title">Porte Comercial</div>
+        <button class="density-btn" data-tool="com_small" title="Pequeno: 2 empregos">
+          🏪 Pequeno
+        </button>
+        <button class="density-btn" data-tool="com_large" title="Grande: 8 empregos">
+          🏬 Grande
+        </button>
+      </div>
+
+      <!-- Industrial density sub-menu -->
+      <div id="industrial-submenu" class="density-submenu hidden">
+        <div class="submenu-title">Porte Industrial</div>
+        <button class="density-btn" data-tool="ind_small" title="Pequeno: 4 empregos">
+          🏭 Pequeno
+        </button>
+        <button class="density-btn" data-tool="ind_large" title="Grande: 15 empregos">
+          🏗️ Grande
+        </button>
+      </div>
+
+      <!-- Speed controls -->
+      <div id="speed-controls">
+        <button class="speed-btn" data-speed="0" title="Pausar">⏸</button>
+        <button class="speed-btn active" data-speed="1" title="1x">▶ 1x</button>
+        <button class="speed-btn" data-speed="2" title="2x">⏩ 2x</button>
+        <button class="speed-btn" data-speed="3" title="3x">⏩ 3x</button>
+      </div>
+
+      <!-- Status message -->
+      <div id="status-msg"></div>
+
+      <!-- Controls help -->
+      <div id="controls-help">
+        Pan: Botão direito / WASD | Zoom: Scroll | Rotação: Q/E | ESC: Mouse | B: Demolir | SPACE: Pausar | 1-3: Velocidade
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
